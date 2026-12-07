@@ -1,5 +1,6 @@
 import os
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -26,6 +27,7 @@ def driver():
     else:
         drv = webdriver.Edge(options=options)
     yield drv
+    time.sleep(float(os.getenv("PAUSE", "3")))   # browser band hone se pehle ruko
     drv.quit()
 
 

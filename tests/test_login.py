@@ -1,6 +1,11 @@
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
+
+
 class TestLogin:
     def test_valid_login_redirects_to_products_page(self, driver, login_page):
         login_page.login("standard_user", "secret_sauce")
+        WebDriverWait(driver, 10).until(EC.url_contains("/inventory.html"))
 
         assert login_page.is_products_page_displayed(), \
             "Products page should be displayed after successful login"
