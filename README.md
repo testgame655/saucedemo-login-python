@@ -1,83 +1,177 @@
 # SauceDemo Login Automation Tests
 
-Automation testing assignment — test cases for the login page of
-[SauceDemo](https://www.saucedemo.com), written with Selenium (Python) + pytest.
+This project is based on automating the login functionality of [SauceDemo](https://www.saucedemo.com) using Selenium WebDriver with Python and pytest.
+
+I built this project to get some hands-on practice with browser automation and understand how Selenium tests are written and organized.
+
+I started with the basic login scenarios, including valid credentials, invalid credentials, empty password and locked-out users. I checked these scenarios on the actual website before adding them to the automated test suite.
 
 ## Test Cases
 
-I used an AI tool to help me think through test cases for the login functionality.
-I gave it the requirement ("generate 5 test cases for login") and it gave me a good
-starting list — happy path, wrong credentials, empty fields, locked account etc.
-I then went through each one, checked it against the actual site, and picked the
-ones worth automating.
+| # | Test Case | Steps | Expected Result | Status |
+|---|---|---|---|---|
+| TC-01 | Valid Login | Enter `standard_user` and `secret_sauce`, then click Login. | Redirects to the inventory page and displays the product list. | Automated |
+| TC-02 | Invalid Credentials | Enter `standard_user` with an incorrect password. | Displays an error message and stays on the login page. | Automated |
+| TC-03 | Empty Password | Enter a username and leave the password field empty. | Displays the message "Password is required". | Automated |
+| TC-04 | Locked Out User | Enter `locked_out_user` and `secret_sauce`. | Displays a locked-out user error message. | Automated |
+| TC-05 | Login and Logout | Login with valid credentials, open the menu and click Logout. | Redirects back to the login page. | Manual |
 
-| # | Test Case | Steps | Expected Result | Automated? |
-|---|-----------|-------|-----------------|------------|
-| TC-01 | Valid login | 1. Open saucedemo.com<br>2. Enter `standard_user` / `secret_sauce`<br>3. Click Login | Redirects to `/inventory.html`, product list visible | Yes |
-| TC-02 | Invalid credentials | 1. Open login page<br>2. `standard_user` / `wrong_password`<br>3. Click Login | Error: "Username and password do not match any user in this database", stays on login page | Yes |
-| TC-03 | Empty password | 1. Open login page<br>2. `standard_user`, password blank<br>3. Click Login | Error: "Password is required" | Yes |
-| TC-04 | Locked-out user | 1. Open login page<br>2. `locked_out_user` / `secret_sauce`<br>3. Click Login | Error: "Sorry, this user has been locked out" | Yes |
-| TC-05 | Login then logout | 1. Login as `standard_user`<br>2. Menu → Log out<br>3. Check login page again | Back on login page, can login again | No (manual) |
+### How I Came Up With the Test Cases
 
-The AI mainly helped with coverage — I wouldn't have thought of the locked-out
-user case on my own. The code I wrote myself; I just used the AI output as the
-basis for what to test and what results to expect.
+For this assignment I used an AI assistant to help me think through test scenarios for the login page. I gave it the requirement and it suggested a list of cases — valid login, wrong password, empty fields, locked account and so on.
+
+I didn't take the list as-is though. I went through each suggested case, checked it manually on the website, and decided which ones were worth automating. The AI helped mostly with coverage — for example the locked-out user scenario wasn't something I would have thought of by myself. The actual test code and the expected results I verified myself on the site.
 
 ## Project Structure
 
-```
+```text
 saucedemo-login-python/
-├── requirements.txt              # selenium + pytest
-├── demo_login_slow.py            # slow walkthrough script, for demos only
+│
+├── requirements.txt
+├── demo_login_slow.py
+│
 ├── pages/
-│   └── login_page.py             # page object - all locators and actions here
+│   └── login_page.py
+│
 ├── tests/
-│   ├── conftest.py               # fixtures: browser setup/teardown
-│   └── test_login.py             # the actual test cases (TC-01 to TC-04)
+│   ├── conftest.py
+│   └── test_login.py
+│
 └── drivers/
-    └── msedgedriver.exe          # EdgeDriver matching installed Edge version
+    └── msedgedriver.exe
 ```
 
-`login_page.py` keeps all the locators (`#user-name`, `#password`, `#login-button`,
-error banner, product grid) and the wait logic in one place, so the test file
-only contains test steps and assertions — much easier to read and maintain.
+### Files Overview
 
-`conftest.py` gives every test a fresh browser window and closes it after.
-There's also a small pause before closing (default 3 sec) so you can actually
-see the final page — set `PAUSE` env var to change it.
+**login_page.py**
+
+Contains the login page locators and methods used to interact with the username field, password field, login button and error messages.
+
+**conftest.py**
+
+Contains pytest fixtures for browser setup and teardown. Each test gets a fresh browser session, which helps keep the test cases independent.
+
+**test_login.py**
+
+Contains the actual automated test cases and assertions for verifying login behavior.
+
+**demo_login_slow.py**
+
+A separate script that runs the login process slowly. I included it to make the browser interactions easier to follow during a demonstration.
+
+**requirements.txt**
+
+Contains the Python dependencies required to run the project.
+
+### Why I Used Page Object Model
+
+I kept the page elements and browser actions in a separate Python file instead of writing everything directly inside the test cases.
+
+This makes the test file easier to read because it mainly contains the test steps and assertions.
+
+It also helps when a locator needs to be changed. I can update it in the page class without changing every test case.
 
 ## Prerequisites
 
+Make sure you have the following installed:
+
 - Python 3.10 or above
-- Microsoft Edge (or Chrome) installed
-- `drivers/msedgedriver.exe` is already included — it should match your Edge
-  version. If Edge updates and it stops working, download the matching driver
-  from `https://msedgedriver.microsoft.com/LATEST_RELEASE_<version>_WINDOWS`.
+- Microsoft Edge or Google Chrome
+- pip
+- Compatible browser driver
+
+This project currently includes `msedgedriver.exe`. Its version should match the installed Microsoft Edge browser.
+
+If Edge gets updated and the driver stops working, download the matching version from the [Microsoft Edge WebDriver](https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver/) page.
 
 ## How to Run
 
+Clone the repository and open the project folder.
+
+### 1. Create a virtual environment
+
 ```bash
-cd saucedemo-login-python
 python -m venv .venv
-.venv\Scripts\activate        # Windows
+```
+
+### 2. Activate the environment
+
+For Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
+
+### 4. Run the test cases
+
+```bash
 pytest -v
 ```
 
-You should see `4 passed`. To run just one test:
+Expected result:
+
+```text
+4 passed
+```
+
+### Run a Single Test
+
+To execute only the valid login test:
 
 ```bash
 pytest tests/test_login.py::TestLogin::test_valid_login_redirects_to_products_page -v
 ```
 
-For a slow-motion walkthrough of the login flow (useful for demos):
+## Test Execution
+
+I ran the automated tests locally using pytest.
+
+The four automated login scenarios passed during my test run. The logout scenario is currently tested manually and is not included in the automated test count.
+
+## Slow Login Demo
+
+I also added a separate script to demonstrate the login process step by step.
+
+Run it using:
 
 ```bash
 python demo_login_slow.py
 ```
 
-## Tech Used
+## Technologies Used
 
-- Selenium WebDriver 4.25 (Python)
+- Python 3.10+
+- Selenium WebDriver 4.25
 - pytest 8.3
-- Page Object pattern
+- Microsoft Edge
+- Page Object Model (POM)
+
+## What I Learned
+
+While working on this project, I got practical experience with:
+
+- Locating web elements using Selenium.
+- Automating login functionality.
+- Writing test cases using pytest.
+- Using assertions to verify expected results.
+- Managing browser sessions with pytest fixtures.
+- Organizing automation code using the Page Object Model.
+- Testing different login scenarios.
+
+## Future Improvements
+
+I would like to extend this project by adding:
+
+- Automated logout testing.
+- More negative login scenarios.
+- HTML test reports using pytest.
+- Screenshot capture when a test fails.
+- Automated test execution using GitHub Actions.
+
+This is a small automation practice project, and I plan to build on it as I learn more about Selenium and test automation.

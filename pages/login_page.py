@@ -8,8 +8,6 @@ TIMEOUT = 10
 
 
 class LoginPage:
-    """Page Object for the SauceDemo login page."""
-
     USERNAME_FIELD = (By.ID, "user-name")
     PASSWORD_FIELD = (By.ID, "password")
     LOGIN_BUTTON = (By.ID, "login-button")

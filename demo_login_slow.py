@@ -1,14 +1,3 @@
-"""
-Slow-motion demo of the automated login test.
-
-Run it to visually watch each step (open page -> type credentials slowly ->
-click login -> land on products page -> assertions). Not part of the
-test suite — for interview/demo purposes only.
-
-Usage:
-    python demo_login_slow.py
-"""
-
 import os
 import sys
 import time
@@ -27,12 +16,11 @@ DRIVER_PATH = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "drivers", "msedgedriver.exe"
 )
 
-PAUSE = 5          # seconds each screen stays visible
-TYPE_DELAY = 0.4   # seconds between characters while typing
+PAUSE = 5
+TYPE_DELAY = 0.4
 
 
 def type_slowly(driver, locator, text):
-    """Type text character-by-character so the demo is visible."""
     element = WebDriverWait(driver, 10).until(
         EC.visibility_of_element_located(locator)
     )

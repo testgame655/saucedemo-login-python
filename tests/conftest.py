@@ -27,7 +27,7 @@ def driver():
     else:
         drv = webdriver.Edge(options=options)
     yield drv
-    time.sleep(float(os.getenv("PAUSE", "3")))   # browser band hone se pehle ruko
+    time.sleep(float(os.getenv("PAUSE", "3")))
     drv.quit()
 
 
