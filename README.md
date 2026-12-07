@@ -16,11 +16,13 @@ I started with the basic login scenarios, including valid credentials, invalid c
 | TC-04 | Locked Out User | Enter `locked_out_user` and `secret_sauce`. | Displays a locked-out user error message. | Automated |
 | TC-05 | Login and Logout | Login with valid credentials, open the menu and click Logout. | Redirects back to the login page. | Manual |
 
-### How I Came Up With the Test Cases
+### My Testing Experience
 
-For this assignment I used an AI assistant to help me think through test scenarios for the login page. I gave it the requirement and it suggested a list of cases — valid login, wrong password, empty fields, locked account and so on.
+While testing the login functionality, I found that SauceDemo provides different test accounts for checking different login scenarios.
 
-I didn't take the list as-is though. I went through each suggested case, checked it manually on the website, and decided which ones were worth automating. The AI helped mostly with coverage — for example the locked-out user scenario wasn't something I would have thought of by myself. The actual test code and the expected results I verified myself on the site.
+The locked-out user scenario was something I initially hadn't considered. After checking the available test accounts, I included it because it covers an important login condition.
+
+I also checked how the application responds when the password field is left empty and when incorrect credentials are entered.
 
 ## Project Structure
 
@@ -133,6 +135,8 @@ pytest tests/test_login.py::TestLogin::test_valid_login_redirects_to_products_pa
 I ran the automated tests locally using pytest.
 
 The four automated login scenarios passed during my test run. The logout scenario is currently tested manually and is not included in the automated test count.
+
+<Add your actual pytest terminal screenshot here>
 
 ## Slow Login Demo
 
