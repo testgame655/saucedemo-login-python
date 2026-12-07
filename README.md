@@ -37,6 +37,7 @@ design rather than blindly AI-generated code.
 ```
 saucedemo-login-python/
 ├── requirements.txt                    # selenium, pytest
+├── demo_login_slow.py                  # Slow-motion walkthrough script (demo only)
 ├── pages/
 │   └── login_page.py                   # Page Object: locators + login actions
 ├── tests/
@@ -78,6 +79,16 @@ To run a single test:
 ```bash
 pytest tests/test_login.py::TestLogin::test_valid_login_redirects_to_products_page -v
 ```
+
+To watch the login flow step-by-step in the browser (demo purposes):
+
+```bash
+python demo_login_slow.py
+```
+
+Note: after each test, the browser stays open briefly on the final page before closing.
+The pause defaults to 3 seconds and can be changed with the `PAUSE` environment variable,
+e.g. `PAUSE=10 pytest -v` (bash) or `$env:PAUSE=10; pytest -v` (PowerShell).
 
 ## Tech Stack
 
